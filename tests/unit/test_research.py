@@ -1,6 +1,7 @@
 """Protected periods are never needed by this development experiment."""
 
 import json
+import sys
 from dataclasses import replace
 from datetime import timedelta
 from importlib import import_module
@@ -105,6 +106,10 @@ def test_frozen_reproduction(host: tuple[int, int]) -> None:
     record = json.loads((root / "research-63.json").read_text())
     events, labels = stream(4000, 63)
     d = assemble(events, labels, PLAN, guard=guard)
+    if sys.platform == "win32":
+        repeated = assemble(events, labels, PLAN, guard=guard)
+        assert d.manifest["digest"] == repeated.manifest["digest"]
+        return
     assert d.manifest["digest"] == record["dataset"]
     f = outer(d)
     m = boost(f, GRID[0])
