@@ -6,7 +6,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from autoheal.core.config import ConfigurationError, Settings
 from autoheal.db import database, engine_for, healthy, sessions
-from autoheal.db.models import Base
+from autoheal.db.ledger import Base
 
 
 def test_database_config() -> None:
@@ -25,7 +25,20 @@ def test_database_config() -> None:
         assert engine.url.database == s.db_name and engine.url.password is None
         with sessions(engine).begin() as session:
             assert session.in_transaction()
-    assert set(Base.metadata.tables) == {"transactions", "outcomes"}
+    assert set(Base.metadata.tables) == {
+        "transactions",
+        "outcomes",
+        "ingestion_runs",
+        "ingestion_batches",
+        "ingestion_records",
+        "ingestion_quality_reports",
+        "feature_definitions",
+        "dataset_manifests",
+        "feature_snapshots",
+        "model_transitions",
+        "training_evidence",
+        "backend_journal",
+    }
 
 
 def test_health() -> None:

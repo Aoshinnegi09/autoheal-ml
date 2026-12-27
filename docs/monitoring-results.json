@@ -1,0 +1,1225 @@
+[
+  {
+    "result": {
+      "simulation_id": "cbc193bb265f090df6ecfb45128fed4292d9dddfe3cdf096aec5be1775274f72",
+      "scenario": "A",
+      "seed": 58,
+      "active_model": "6670278fea61c67a71c44e605d50e41219b15e648150be8b4b434bb047be84e9",
+      "event_clock": "synthetic_utc",
+      "wall_clock": "perf_counter_seconds",
+      "maturity_s": 3600.0,
+      "reference_id": "fd84c0079bec7ddfd54ec47271f2530f6e05789e754805aa17cc3260c5023c19",
+      "cause": "stable",
+      "signals": [],
+      "action": "OBSERVE",
+      "state": null,
+      "incident_count": 0,
+      "rejected": 0,
+      "recovered": 0,
+      "blocked": 0,
+      "false_alerts": 0,
+      "unnecessary_retraining": 0,
+      "detection_s": null,
+      "investigation_s": null,
+      "recovery_s": null,
+      "reference": {
+        "precision": 1.0,
+        "recall": 0.8947368421052632,
+        "f1": 0.9444444444444444,
+        "average_precision": 1.0,
+        "roc_auc": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.10526315789473684,
+        "confusion": [
+          [
+            45,
+            0
+          ],
+          [
+            2,
+            17
+          ]
+        ],
+        "brier": 0.09067992169123827,
+        "prevalence": 0.296875,
+        "cost_minor": 2000,
+        "cost_per_event": 31.25
+      },
+      "before": {
+        "precision": 1.0,
+        "recall": 0.8947368421052632,
+        "f1": 0.9444444444444444,
+        "average_precision": 1.0,
+        "roc_auc": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.10526315789473684,
+        "confusion": [
+          [
+            45,
+            0
+          ],
+          [
+            2,
+            17
+          ]
+        ],
+        "brier": 0.09059813210734007,
+        "prevalence": 0.296875,
+        "cost_minor": 2000,
+        "cost_per_event": 31.25
+      },
+      "after": null,
+      "training_ms": null,
+      "evaluation_ms": null,
+      "candidate": null,
+      "reasons": null,
+      "elapsed_s": 0.5623573160000888
+    },
+    "candidate": [],
+    "timeline": [],
+    "windows": [
+      {
+        "id": "2278080254f15ad7c3ad839461d263592e7a5caf565958e6f7b6f3c040bfa0e7",
+        "n": 64,
+        "mature": 64,
+        "quality": {
+          "status": "healthy",
+          "issues": {}
+        },
+        "ranked": [],
+        "score_psi": 0.0,
+        "score_ks": 0.015625,
+        "policy_id": "c17ec3cbfce77fd120452bcb43db0b98be642db41e0365455d08a44c6c7eff7a"
+      },
+      {
+        "id": "e760e8dadec602a4e3637aafb58df9ec87199bd147c69d9a24bf28f934bffa43",
+        "n": 64,
+        "mature": 64,
+        "quality": {
+          "status": "healthy",
+          "issues": {}
+        },
+        "ranked": [],
+        "score_psi": 0.01728784308535644,
+        "score_ks": 0.015625,
+        "policy_id": "c17ec3cbfce77fd120452bcb43db0b98be642db41e0365455d08a44c6c7eff7a"
+      }
+    ]
+  },
+  {
+    "result": {
+      "simulation_id": "5a27d1854dcefb00b7078781ae5931eba56606dfe11cae2b619e2fe9cc84201c",
+      "scenario": "B",
+      "seed": 58,
+      "active_model": "1fbc171299ebf1d031a6d08f1afd9b9c7455db55073d71470d7b99268c5cd026",
+      "event_clock": "synthetic_utc",
+      "wall_clock": "perf_counter_seconds",
+      "maturity_s": 3600.0,
+      "reference_id": "a035a2303ec40bba53c60f1a7c25115023235874eb30302ae1fcdbcd7e4aa253",
+      "cause": "input_shift",
+      "signals": [
+        "input_shift"
+      ],
+      "action": "INVESTIGATE",
+      "state": "WAITING_FOR_EVIDENCE",
+      "incident_count": 1,
+      "rejected": 0,
+      "recovered": 0,
+      "blocked": 0,
+      "false_alerts": 0,
+      "unnecessary_retraining": 0,
+      "detection_s": 5400.0,
+      "investigation_s": 0.0,
+      "recovery_s": null,
+      "reference": {
+        "precision": 1.0,
+        "recall": 0.8947368421052632,
+        "f1": 0.9444444444444444,
+        "average_precision": 1.0,
+        "roc_auc": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.10526315789473684,
+        "confusion": [
+          [
+            45,
+            0
+          ],
+          [
+            2,
+            17
+          ]
+        ],
+        "brier": 0.09067992169123827,
+        "prevalence": 0.296875,
+        "cost_minor": 2000,
+        "cost_per_event": 31.25
+      },
+      "before": {
+        "precision": 1.0,
+        "recall": 0.8947368421052632,
+        "f1": 0.9444444444444444,
+        "average_precision": 1.0,
+        "roc_auc": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.10526315789473684,
+        "confusion": [
+          [
+            45,
+            0
+          ],
+          [
+            2,
+            17
+          ]
+        ],
+        "brier": 0.09059813210734007,
+        "prevalence": 0.296875,
+        "cost_minor": 2000,
+        "cost_per_event": 31.25
+      },
+      "after": null,
+      "training_ms": null,
+      "evaluation_ms": null,
+      "candidate": null,
+      "reasons": null,
+      "elapsed_s": 0.5433813089998694
+    },
+    "candidate": [],
+    "timeline": [
+      {
+        "sequence": 1,
+        "at": "2025-01-08T01:30:00+00:00",
+        "state": "DETECTED",
+        "reason": "input_shift",
+        "incident_id": "95d868cb07f3184d7f65502686e131f4cf83e8890d96e4d6a87bda5187b234cc"
+      },
+      {
+        "sequence": 2,
+        "at": "2025-01-08T01:30:00+00:00",
+        "state": "INVESTIGATING",
+        "reason": "input_shift",
+        "incident_id": "95d868cb07f3184d7f65502686e131f4cf83e8890d96e4d6a87bda5187b234cc"
+      },
+      {
+        "sequence": 3,
+        "at": "2025-01-08T01:30:00+00:00",
+        "state": "WAITING_FOR_EVIDENCE",
+        "reason": "INVESTIGATE",
+        "incident_id": "95d868cb07f3184d7f65502686e131f4cf83e8890d96e4d6a87bda5187b234cc"
+      },
+      {
+        "sequence": 4,
+        "at": "2025-01-15T01:30:00+00:00",
+        "state": "INVESTIGATING",
+        "reason": "input_shift",
+        "incident_id": "95d868cb07f3184d7f65502686e131f4cf83e8890d96e4d6a87bda5187b234cc"
+      },
+      {
+        "sequence": 5,
+        "at": "2025-01-15T01:30:00+00:00",
+        "state": "WAITING_FOR_EVIDENCE",
+        "reason": "INVESTIGATE",
+        "incident_id": "95d868cb07f3184d7f65502686e131f4cf83e8890d96e4d6a87bda5187b234cc"
+      }
+    ],
+    "windows": [
+      {
+        "id": "18a0aea7db6413e763b8807351252bd37199efc6f6778fb035c6f1b63392a266",
+        "n": 64,
+        "mature": 64,
+        "quality": {
+          "status": "healthy",
+          "issues": {}
+        },
+        "ranked": [
+          "channel"
+        ],
+        "score_psi": 0.0,
+        "score_ks": 0.015625,
+        "policy_id": "c17ec3cbfce77fd120452bcb43db0b98be642db41e0365455d08a44c6c7eff7a"
+      },
+      {
+        "id": "6bf464c3826ecf68ec34c104263935309c3bed4faf3d3c6bd4d938d2a7fe137e",
+        "n": 64,
+        "mature": 64,
+        "quality": {
+          "status": "healthy",
+          "issues": {}
+        },
+        "ranked": [
+          "channel"
+        ],
+        "score_psi": 0.01728784308535644,
+        "score_ks": 0.015625,
+        "policy_id": "c17ec3cbfce77fd120452bcb43db0b98be642db41e0365455d08a44c6c7eff7a"
+      }
+    ]
+  },
+  {
+    "result": {
+      "simulation_id": "4989575ba0ca63f6f1ff420eb4d836bfe923b3aebc23f5c2498f4c73f944dcbc",
+      "scenario": "C",
+      "seed": 58,
+      "active_model": "04e0a579b1ae379344d1235b3d1ba6949cb1ebb44d174afa7af58551b3f0d318",
+      "event_clock": "synthetic_utc",
+      "wall_clock": "perf_counter_seconds",
+      "maturity_s": 3600.0,
+      "reference_id": "ed5cc4c67ecc537ac317446bb758babf2cfb1454b3e00f96242a7110b95c40da",
+      "cause": "performance_degradation",
+      "signals": [
+        "suspected_concept_change"
+      ],
+      "action": "REQUEST_RETRAINING",
+      "state": "RECOVERED",
+      "incident_count": 1,
+      "rejected": 0,
+      "recovered": 1,
+      "blocked": 0,
+      "false_alerts": 0,
+      "unnecessary_retraining": 0,
+      "detection_s": 5400.0,
+      "investigation_s": 0.0,
+      "recovery_s": 2419200.0,
+      "reference": {
+        "precision": 1.0,
+        "recall": 0.8947368421052632,
+        "f1": 0.9444444444444444,
+        "average_precision": 1.0,
+        "roc_auc": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.10526315789473684,
+        "confusion": [
+          [
+            45,
+            0
+          ],
+          [
+            2,
+            17
+          ]
+        ],
+        "brier": 0.09067992169123827,
+        "prevalence": 0.296875,
+        "cost_minor": 2000,
+        "cost_per_event": 31.25
+      },
+      "before": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "average_precision": 0.18343697717132795,
+        "roc_auc": 0.0,
+        "fpr": 0.38636363636363635,
+        "fnr": 1.0,
+        "confusion": [
+          [
+            27,
+            17
+          ],
+          [
+            20,
+            0
+          ]
+        ],
+        "brier": 0.4074657520490083,
+        "prevalence": 0.3125,
+        "cost_minor": 21700,
+        "cost_per_event": 339.0625
+      },
+      "after": {
+        "precision": 1.0,
+        "recall": 0.8387096774193549,
+        "f1": 0.9122807017543859,
+        "average_precision": 1.0,
+        "roc_auc": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.16129032258064516,
+        "confusion": [
+          [
+            69,
+            0
+          ],
+          [
+            5,
+            26
+          ]
+        ],
+        "brier": 0.04615919888529265,
+        "prevalence": 0.31,
+        "cost_minor": 5000,
+        "cost_per_event": 50.0
+      },
+      "training_ms": 13.400900000078764,
+      "evaluation_ms": 175.59841999991477,
+      "candidate": "eligible",
+      "reasons": [],
+      "elapsed_s": 2.5326481390000026
+    },
+    "candidate": [
+      {
+        "incident_id": "c533ce9fbe80f0cad6bbe589cc6ec1dfb6446c4bb4164dc1b2d31bc50adefe4f",
+        "candidate_id": "04e0a579b1ae379344d1235b3d1ba6949cb1ebb44d174afa7af58551b3f0d318",
+        "parent": "e6d750f119d2235b712798ac5a9e43c6258892d382fe242e7b8d16ff43c69a21",
+        "gates": {
+          "independent": true,
+          "quality": true,
+          "support": true,
+          "integrity": true,
+          "schema": true,
+          "converged": true,
+          "recall_interval": true,
+          "channels": true,
+          "ap": true,
+          "recall": true,
+          "precision": true,
+          "fpr": true,
+          "brier": true,
+          "cost": true,
+          "latency": true
+        },
+        "reasons": [],
+        "verdict": "eligible",
+        "window": {
+          "dataset": "fad5954b21e26cf3ba8989d027577bc67602ea9d39520e4785ccd04111c2e327",
+          "model_id": "e6d750f119d2235b712798ac5a9e43c6258892d382fe242e7b8d16ff43c69a21",
+          "features": "e798c13991a30394867b90998fa7604f41f8ab106249769e2d6b6c2e909750cc",
+          "threshold": 0.5,
+          "start": "2025-01-29T00:00:00+00:00",
+          "end": "2025-01-29T00:30:00+00:00",
+          "at": "2025-01-29T01:30:00+00:00",
+          "n": 100,
+          "limit": 512,
+          "method": "arrival-v1/holm-v1",
+          "policy": {
+            "version": "demo-policy-v1",
+            "features": [
+              "amount_minor",
+              "account_60m_count",
+              "account_60m_velocity",
+              "account_60m_mean",
+              "merchant_60m_count",
+              "hour",
+              "channel",
+              "category"
+            ],
+            "bins": 5,
+            "samples": 50,
+            "per_class": 5,
+            "coverage": 0.9,
+            "alpha": 0.05,
+            "effect": 0.2,
+            "investigate": 0.1,
+            "substantial": 0.25,
+            "ap_drop": 0.15,
+            "relative_drop": 0.2,
+            "cost_rise": 50.0,
+            "consecutive": 2,
+            "cooldown_s": 86400,
+            "freshness_s": 86400,
+            "improvement": 0.1,
+            "recall_floor": 0.75,
+            "max_fpr": 0.2,
+            "latency_ms": 25.0,
+            "fp_minor": 100,
+            "fn_minor": 1000
+          },
+          "maturity_s": 3600.0,
+          "missing": 0,
+          "immature": 0,
+          "mature": 100,
+          "positive": 31,
+          "negative": 69,
+          "coverage": 1.0,
+          "supported": true,
+          "revisions": 0,
+          "late": 0,
+          "issues": {},
+          "flagged_rate": 0.26,
+          "performance": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "average_precision": 0.17906365400576996,
+            "roc_auc": 0.0,
+            "fpr": 0.37681159420289856,
+            "fnr": 1.0,
+            "confusion": [
+              [
+                43,
+                26
+              ],
+              [
+                31,
+                0
+              ]
+            ],
+            "brier": 0.4054986473115125,
+            "prevalence": 0.31,
+            "cost_minor": 33600,
+            "cost_per_event": 336.0
+          },
+          "window_id": "c2316367d1ba7cb4c76cbb4678d136692e0c3ec646bb069f702b18bf0e1ab6fc"
+        },
+        "evaluation_ms": 175.59841999991477,
+        "incumbent": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "average_precision": 0.17906365400576996,
+          "roc_auc": 0.0,
+          "fpr": 0.37681159420289856,
+          "fnr": 1.0,
+          "confusion": [
+            [
+              43,
+              26
+            ],
+            [
+              31,
+              0
+            ]
+          ],
+          "brier": 0.4054986473115125,
+          "prevalence": 0.31,
+          "cost_minor": 33600,
+          "cost_per_event": 336.0
+        },
+        "challenger": {
+          "precision": 1.0,
+          "recall": 0.967741935483871,
+          "f1": 0.9836065573770492,
+          "average_precision": 1.0,
+          "roc_auc": 1.0,
+          "fpr": 0.0,
+          "fnr": 0.03225806451612903,
+          "confusion": [
+            [
+              69,
+              0
+            ],
+            [
+              1,
+              30
+            ]
+          ],
+          "brier": 0.04361936788482344,
+          "prevalence": 0.31,
+          "cost_minor": 1000,
+          "cost_per_event": 10.0
+        },
+        "accounts": 20,
+        "recall_gain_interval": [
+          0.8721467391304347,
+          1.0
+        ],
+        "cost_benefit_interval": [
+          235.475,
+          424.525
+        ],
+        "incumbent_ms_per_event": 0.048574499999176624,
+        "channel_support": {
+          "web": 100
+        },
+        "ms_per_event": 0.048884570001064276
+      }
+    ],
+    "timeline": [
+      {
+        "sequence": 1,
+        "at": "2025-01-08T01:30:00+00:00",
+        "state": "DETECTED",
+        "reason": "performance_degradation",
+        "incident_id": "c533ce9fbe80f0cad6bbe589cc6ec1dfb6446c4bb4164dc1b2d31bc50adefe4f"
+      },
+      {
+        "sequence": 2,
+        "at": "2025-01-08T01:30:00+00:00",
+        "state": "INVESTIGATING",
+        "reason": "performance_degradation",
+        "incident_id": "c533ce9fbe80f0cad6bbe589cc6ec1dfb6446c4bb4164dc1b2d31bc50adefe4f"
+      },
+      {
+        "sequence": 3,
+        "at": "2025-01-08T01:30:00+00:00",
+        "state": "WAITING_FOR_EVIDENCE",
+        "reason": "INVESTIGATE",
+        "incident_id": "c533ce9fbe80f0cad6bbe589cc6ec1dfb6446c4bb4164dc1b2d31bc50adefe4f"
+      },
+      {
+        "sequence": 4,
+        "at": "2025-01-15T01:30:00+00:00",
+        "state": "INVESTIGATING",
+        "reason": "performance_degradation",
+        "incident_id": "c533ce9fbe80f0cad6bbe589cc6ec1dfb6446c4bb4164dc1b2d31bc50adefe4f"
+      },
+      {
+        "sequence": 5,
+        "at": "2025-01-22T01:30:00+00:00",
+        "state": "RETRAINING",
+        "reason": "TRAIN_CANDIDATE",
+        "incident_id": "c533ce9fbe80f0cad6bbe589cc6ec1dfb6446c4bb4164dc1b2d31bc50adefe4f"
+      },
+      {
+        "sequence": 6,
+        "at": "2025-01-22T01:30:00+00:00",
+        "state": "EVALUATING",
+        "reason": "EVALUATE_CANDIDATE",
+        "incident_id": "c533ce9fbe80f0cad6bbe589cc6ec1dfb6446c4bb4164dc1b2d31bc50adefe4f"
+      },
+      {
+        "sequence": 7,
+        "at": "2025-01-29T01:30:00+00:00",
+        "state": "RECOVERY_PENDING",
+        "reason": "VERIFY_RECOVERY",
+        "incident_id": "c533ce9fbe80f0cad6bbe589cc6ec1dfb6446c4bb4164dc1b2d31bc50adefe4f"
+      },
+      {
+        "sequence": 8,
+        "at": "2025-02-05T01:30:00+00:00",
+        "state": "RECOVERED",
+        "reason": "verified",
+        "incident_id": "c533ce9fbe80f0cad6bbe589cc6ec1dfb6446c4bb4164dc1b2d31bc50adefe4f"
+      }
+    ],
+    "windows": [
+      {
+        "id": "e1455eba1bbd07e3a82eb486f5de1d5ecd5bcf319201f29dc635f3870adba6b5",
+        "n": 64,
+        "mature": 64,
+        "quality": {
+          "status": "healthy",
+          "issues": {}
+        },
+        "ranked": [],
+        "score_psi": 0.0,
+        "score_ks": 0.015625,
+        "policy_id": "c17ec3cbfce77fd120452bcb43db0b98be642db41e0365455d08a44c6c7eff7a"
+      },
+      {
+        "id": "b1b1b7d72bdd0bb1e57c58745454e07999345ff9a04dff881a542d5d99119f02",
+        "n": 64,
+        "mature": 64,
+        "quality": {
+          "status": "healthy",
+          "issues": {}
+        },
+        "ranked": [],
+        "score_psi": 0.01728784308535644,
+        "score_ks": 0.015625,
+        "policy_id": "c17ec3cbfce77fd120452bcb43db0b98be642db41e0365455d08a44c6c7eff7a"
+      }
+    ]
+  },
+  {
+    "result": {
+      "simulation_id": "39c235569e1ac5cc83cbc85882ab18199cae436fffd1b1af0c40658f3c4330ad",
+      "scenario": "D",
+      "seed": 58,
+      "active_model": "776cf77b1d6bf283afd5b5af597b1ed2154478b9ed3408c0f220bc6415a800ed",
+      "event_clock": "synthetic_utc",
+      "wall_clock": "perf_counter_seconds",
+      "maturity_s": 3600.0,
+      "reference_id": "50b112fb7f2fe58def7335c11a22bb6cbd15070c2ff4bccce129fed24156c65f",
+      "cause": "quality_failure",
+      "signals": [],
+      "action": "BLOCK_RETRAINING",
+      "state": "RETRAINING_BLOCKED",
+      "incident_count": 1,
+      "rejected": 0,
+      "recovered": 0,
+      "blocked": 1,
+      "false_alerts": 0,
+      "unnecessary_retraining": 0,
+      "detection_s": 5400.0,
+      "investigation_s": 0.0,
+      "recovery_s": null,
+      "reference": {
+        "precision": 1.0,
+        "recall": 0.8947368421052632,
+        "f1": 0.9444444444444444,
+        "average_precision": 1.0,
+        "roc_auc": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.10526315789473684,
+        "confusion": [
+          [
+            45,
+            0
+          ],
+          [
+            2,
+            17
+          ]
+        ],
+        "brier": 0.09067992169123827,
+        "prevalence": 0.296875,
+        "cost_minor": 2000,
+        "cost_per_event": 31.25
+      },
+      "before": {
+        "precision": 1.0,
+        "recall": 0.8888888888888888,
+        "f1": 0.9411764705882353,
+        "average_precision": 1.0,
+        "roc_auc": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.1111111111111111,
+        "confusion": [
+          [
+            39,
+            0
+          ],
+          [
+            2,
+            16
+          ]
+        ],
+        "brier": 0.09362426822770277,
+        "prevalence": 0.3157894736842105,
+        "cost_minor": 2000,
+        "cost_per_event": 35.08771929824562
+      },
+      "after": null,
+      "training_ms": null,
+      "evaluation_ms": null,
+      "candidate": null,
+      "reasons": null,
+      "elapsed_s": 0.6095247069999914
+    },
+    "candidate": [],
+    "timeline": [
+      {
+        "sequence": 1,
+        "at": "2025-01-08T01:30:00+00:00",
+        "state": "DETECTED",
+        "reason": "quality_failure",
+        "incident_id": "620bf4ab0b60987bbda735ac6c9f6e9cc9026ae3acf520d1ba6366e62c5c38dd"
+      },
+      {
+        "sequence": 2,
+        "at": "2025-01-08T01:30:00+00:00",
+        "state": "INVESTIGATING",
+        "reason": "quality_failure",
+        "incident_id": "620bf4ab0b60987bbda735ac6c9f6e9cc9026ae3acf520d1ba6366e62c5c38dd"
+      },
+      {
+        "sequence": 3,
+        "at": "2025-01-08T01:30:00+00:00",
+        "state": "RETRAINING_BLOCKED",
+        "reason": "BLOCK_RETRAINING",
+        "incident_id": "620bf4ab0b60987bbda735ac6c9f6e9cc9026ae3acf520d1ba6366e62c5c38dd"
+      },
+      {
+        "sequence": 4,
+        "at": "2025-01-15T01:30:00+00:00",
+        "state": "INVESTIGATING",
+        "reason": "quality_failure",
+        "incident_id": "620bf4ab0b60987bbda735ac6c9f6e9cc9026ae3acf520d1ba6366e62c5c38dd"
+      },
+      {
+        "sequence": 5,
+        "at": "2025-01-15T01:30:00+00:00",
+        "state": "RETRAINING_BLOCKED",
+        "reason": "BLOCK_RETRAINING",
+        "incident_id": "620bf4ab0b60987bbda735ac6c9f6e9cc9026ae3acf520d1ba6366e62c5c38dd"
+      }
+    ],
+    "windows": [
+      {
+        "id": "847c0f9f265f13a5a29e440bb20094622f446486a61c04995880fec30ff6234d",
+        "n": 57,
+        "mature": 57,
+        "quality": {
+          "status": "critical",
+          "issues": {
+            "invalid_amount": 7
+          }
+        },
+        "ranked": [],
+        "score_psi": 0.002167781216084735,
+        "score_ks": 0.04029605263157898,
+        "policy_id": "c17ec3cbfce77fd120452bcb43db0b98be642db41e0365455d08a44c6c7eff7a"
+      },
+      {
+        "id": "7489a23a1df37c3b2f62b59a599ddd149408aa8f8d72c77e218bc67ee046538b",
+        "n": 57,
+        "mature": 57,
+        "quality": {
+          "status": "critical",
+          "issues": {
+            "invalid_amount": 7
+          }
+        },
+        "ranked": [],
+        "score_psi": 0.025800157174571528,
+        "score_ks": 0.04906798245614036,
+        "policy_id": "c17ec3cbfce77fd120452bcb43db0b98be642db41e0365455d08a44c6c7eff7a"
+      }
+    ]
+  },
+  {
+    "result": {
+      "simulation_id": "68def9b35df618dffe7554ba64f19c8126444bcd29f43b99b1be3aa173f1a22c",
+      "scenario": "E",
+      "seed": 58,
+      "active_model": "eb08c6067de9c065aa836d885b22ca53df486c238b46d899392393ea4d1debd0",
+      "event_clock": "synthetic_utc",
+      "wall_clock": "perf_counter_seconds",
+      "maturity_s": 3600.0,
+      "reference_id": "5a0c485bf8269b4ad0245dbf2e4a99047b7e1281f34592a824c414448d5e4237",
+      "cause": "feedback_delay",
+      "signals": [],
+      "action": "WAIT_FOR_LABELS",
+      "state": "WAITING_FOR_EVIDENCE",
+      "incident_count": 1,
+      "rejected": 0,
+      "recovered": 0,
+      "blocked": 0,
+      "false_alerts": 0,
+      "unnecessary_retraining": 0,
+      "detection_s": 5400.0,
+      "investigation_s": 0.0,
+      "recovery_s": null,
+      "reference": {
+        "precision": 1.0,
+        "recall": 0.8947368421052632,
+        "f1": 0.9444444444444444,
+        "average_precision": 1.0,
+        "roc_auc": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.10526315789473684,
+        "confusion": [
+          [
+            45,
+            0
+          ],
+          [
+            2,
+            17
+          ]
+        ],
+        "brier": 0.09067992169123827,
+        "prevalence": 0.296875,
+        "cost_minor": 2000,
+        "cost_per_event": 31.25
+      },
+      "before": {},
+      "after": null,
+      "training_ms": null,
+      "evaluation_ms": null,
+      "candidate": null,
+      "reasons": null,
+      "elapsed_s": 0.4451673500000197
+    },
+    "candidate": [],
+    "timeline": [
+      {
+        "sequence": 1,
+        "at": "2025-01-08T01:30:00+00:00",
+        "state": "DETECTED",
+        "reason": "feedback_delay",
+        "incident_id": "867f345c8a339fe387c09ecd00d23347d95e3c15240c9c6a0dedf9062803d7de"
+      },
+      {
+        "sequence": 2,
+        "at": "2025-01-08T01:30:00+00:00",
+        "state": "INVESTIGATING",
+        "reason": "feedback_delay",
+        "incident_id": "867f345c8a339fe387c09ecd00d23347d95e3c15240c9c6a0dedf9062803d7de"
+      },
+      {
+        "sequence": 3,
+        "at": "2025-01-08T01:30:00+00:00",
+        "state": "WAITING_FOR_EVIDENCE",
+        "reason": "WAIT_FOR_LABELS",
+        "incident_id": "867f345c8a339fe387c09ecd00d23347d95e3c15240c9c6a0dedf9062803d7de"
+      },
+      {
+        "sequence": 4,
+        "at": "2025-01-15T01:30:00+00:00",
+        "state": "INVESTIGATING",
+        "reason": "feedback_delay",
+        "incident_id": "867f345c8a339fe387c09ecd00d23347d95e3c15240c9c6a0dedf9062803d7de"
+      },
+      {
+        "sequence": 5,
+        "at": "2025-01-15T01:30:00+00:00",
+        "state": "WAITING_FOR_EVIDENCE",
+        "reason": "WAIT_FOR_LABELS",
+        "incident_id": "867f345c8a339fe387c09ecd00d23347d95e3c15240c9c6a0dedf9062803d7de"
+      }
+    ],
+    "windows": [
+      {
+        "id": "bbe5274865dae062fa105e147b16138821e7afc1738b3166204b86bc970a061b",
+        "n": 64,
+        "mature": 0,
+        "quality": {
+          "status": "insufficient",
+          "issues": {}
+        },
+        "ranked": [],
+        "score_psi": 0.0,
+        "score_ks": 0.015625,
+        "policy_id": "c17ec3cbfce77fd120452bcb43db0b98be642db41e0365455d08a44c6c7eff7a"
+      },
+      {
+        "id": "8899e2fd3b811b2c1357f28ef23efc0ac0b50e20e62edd10ad70c33289a32f43",
+        "n": 64,
+        "mature": 0,
+        "quality": {
+          "status": "insufficient",
+          "issues": {}
+        },
+        "ranked": [],
+        "score_psi": 0.01728784308535644,
+        "score_ks": 0.015625,
+        "policy_id": "c17ec3cbfce77fd120452bcb43db0b98be642db41e0365455d08a44c6c7eff7a"
+      }
+    ]
+  },
+  {
+    "result": {
+      "simulation_id": "dc902b226bec98ea9d16e3511e065d71745d98f6b30643b0b219baf41054f80e",
+      "scenario": "F",
+      "seed": 58,
+      "active_model": "187ba5c8c26cba16f6177a492a356dcb4a76e81208b9a87374fa7aecbfeefd9a",
+      "event_clock": "synthetic_utc",
+      "wall_clock": "perf_counter_seconds",
+      "maturity_s": 3600.0,
+      "reference_id": "13d060e14ebb306cb2569c58d5681837c6c53184e62a629837f7621c1ecb81b2",
+      "cause": "performance_degradation",
+      "signals": [
+        "suspected_concept_change"
+      ],
+      "action": "REQUEST_RETRAINING",
+      "state": "CANDIDATE_REJECTED",
+      "incident_count": 1,
+      "rejected": 1,
+      "recovered": 0,
+      "blocked": 0,
+      "false_alerts": 0,
+      "unnecessary_retraining": 0,
+      "detection_s": 5400.0,
+      "investigation_s": 0.0,
+      "recovery_s": null,
+      "reference": {
+        "precision": 1.0,
+        "recall": 0.8947368421052632,
+        "f1": 0.9444444444444444,
+        "average_precision": 1.0,
+        "roc_auc": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.10526315789473684,
+        "confusion": [
+          [
+            45,
+            0
+          ],
+          [
+            2,
+            17
+          ]
+        ],
+        "brier": 0.09067992169123827,
+        "prevalence": 0.296875,
+        "cost_minor": 2000,
+        "cost_per_event": 31.25
+      },
+      "before": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "average_precision": 0.18343697717132795,
+        "roc_auc": 0.0,
+        "fpr": 0.38636363636363635,
+        "fnr": 1.0,
+        "confusion": [
+          [
+            27,
+            17
+          ],
+          [
+            20,
+            0
+          ]
+        ],
+        "brier": 0.4074657520490083,
+        "prevalence": 0.3125,
+        "cost_minor": 21700,
+        "cost_per_event": 339.0625
+      },
+      "after": null,
+      "training_ms": 13.662656999940737,
+      "evaluation_ms": 172.96765699984462,
+      "candidate": "rejected",
+      "reasons": [
+        "recall_interval",
+        "channels",
+        "ap",
+        "recall",
+        "precision",
+        "fpr",
+        "brier",
+        "cost"
+      ],
+      "elapsed_s": 1.6403994779998357
+    },
+    "candidate": [
+      {
+        "incident_id": "c39e7117e143c7396839050fa7a124f169410d6eb95b882b1cd2b5ff66194586",
+        "candidate_id": "1dc0798fb71f1048c8bc54832f4ac32ad7f673ff9bb8a63244259ed2f86aac6b",
+        "parent": "187ba5c8c26cba16f6177a492a356dcb4a76e81208b9a87374fa7aecbfeefd9a",
+        "gates": {
+          "independent": true,
+          "quality": true,
+          "support": true,
+          "integrity": true,
+          "schema": true,
+          "converged": true,
+          "recall_interval": false,
+          "channels": false,
+          "ap": false,
+          "recall": false,
+          "precision": false,
+          "fpr": false,
+          "brier": false,
+          "cost": false,
+          "latency": true
+        },
+        "reasons": [
+          "recall_interval",
+          "channels",
+          "ap",
+          "recall",
+          "precision",
+          "fpr",
+          "brier",
+          "cost"
+        ],
+        "verdict": "rejected",
+        "window": {
+          "dataset": "550d229c32ceefb855231f767c328046db6718dca0547d486372324d37d9b93d",
+          "model_id": "187ba5c8c26cba16f6177a492a356dcb4a76e81208b9a87374fa7aecbfeefd9a",
+          "features": "e798c13991a30394867b90998fa7604f41f8ab106249769e2d6b6c2e909750cc",
+          "threshold": 0.5,
+          "start": "2025-01-29T00:00:00+00:00",
+          "end": "2025-01-29T00:30:00+00:00",
+          "at": "2025-01-29T01:30:00+00:00",
+          "n": 100,
+          "limit": 512,
+          "method": "arrival-v1/holm-v1",
+          "policy": {
+            "version": "demo-policy-v1",
+            "features": [
+              "amount_minor",
+              "account_60m_count",
+              "account_60m_velocity",
+              "account_60m_mean",
+              "merchant_60m_count",
+              "hour",
+              "channel",
+              "category"
+            ],
+            "bins": 5,
+            "samples": 50,
+            "per_class": 5,
+            "coverage": 0.9,
+            "alpha": 0.05,
+            "effect": 0.2,
+            "investigate": 0.1,
+            "substantial": 0.25,
+            "ap_drop": 0.15,
+            "relative_drop": 0.2,
+            "cost_rise": 50.0,
+            "consecutive": 2,
+            "cooldown_s": 86400,
+            "freshness_s": 86400,
+            "improvement": 0.1,
+            "recall_floor": 0.75,
+            "max_fpr": 0.2,
+            "latency_ms": 25.0,
+            "fp_minor": 100,
+            "fn_minor": 1000
+          },
+          "maturity_s": 3600.0,
+          "missing": 0,
+          "immature": 0,
+          "mature": 100,
+          "positive": 30,
+          "negative": 70,
+          "coverage": 1.0,
+          "supported": true,
+          "revisions": 0,
+          "late": 0,
+          "issues": {},
+          "flagged_rate": 0.26,
+          "performance": {
+            "precision": 1.0,
+            "recall": 0.8666666666666667,
+            "f1": 0.9285714285714286,
+            "average_precision": 1.0,
+            "roc_auc": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.13333333333333333,
+            "confusion": [
+              [
+                70,
+                0
+              ],
+              [
+                4,
+                26
+              ]
+            ],
+            "brier": 0.09108807132260446,
+            "prevalence": 0.3,
+            "cost_minor": 4000,
+            "cost_per_event": 40.0
+          },
+          "window_id": "c39ebc059a3f4303884f0e03628980ccd543b18a3648a89382b0155a49ebfb63"
+        },
+        "evaluation_ms": 172.96765699984462,
+        "incumbent": {
+          "precision": 1.0,
+          "recall": 0.8666666666666667,
+          "f1": 0.9285714285714286,
+          "average_precision": 1.0,
+          "roc_auc": 1.0,
+          "fpr": 0.0,
+          "fnr": 0.13333333333333333,
+          "confusion": [
+            [
+              70,
+              0
+            ],
+            [
+              4,
+              26
+            ]
+          ],
+          "brier": 0.09108807132260446,
+          "prevalence": 0.3,
+          "cost_minor": 4000,
+          "cost_per_event": 40.0
+        },
+        "challenger": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "average_precision": 0.17273822666305355,
+          "roc_auc": 0.0,
+          "fpr": 0.42857142857142855,
+          "fnr": 1.0,
+          "confusion": [
+            [
+              40,
+              30
+            ],
+            [
+              30,
+              0
+            ]
+          ],
+          "brier": 0.5065215075049548,
+          "prevalence": 0.3,
+          "cost_minor": 33000,
+          "cost_per_event": 330.0
+        },
+        "accounts": 20,
+        "recall_gain_interval": [
+          -1.0,
+          -0.7384487666034157
+        ],
+        "cost_benefit_interval": [
+          -347.525,
+          -217.9000000000001
+        ],
+        "incumbent_ms_per_event": 0.04915613000093799,
+        "channel_support": {
+          "web": 100
+        },
+        "ms_per_event": 0.04619463000153701
+      }
+    ],
+    "timeline": [
+      {
+        "sequence": 1,
+        "at": "2025-01-08T01:30:00+00:00",
+        "state": "DETECTED",
+        "reason": "performance_degradation",
+        "incident_id": "c39e7117e143c7396839050fa7a124f169410d6eb95b882b1cd2b5ff66194586"
+      },
+      {
+        "sequence": 2,
+        "at": "2025-01-08T01:30:00+00:00",
+        "state": "INVESTIGATING",
+        "reason": "performance_degradation",
+        "incident_id": "c39e7117e143c7396839050fa7a124f169410d6eb95b882b1cd2b5ff66194586"
+      },
+      {
+        "sequence": 3,
+        "at": "2025-01-08T01:30:00+00:00",
+        "state": "WAITING_FOR_EVIDENCE",
+        "reason": "INVESTIGATE",
+        "incident_id": "c39e7117e143c7396839050fa7a124f169410d6eb95b882b1cd2b5ff66194586"
+      },
+      {
+        "sequence": 4,
+        "at": "2025-01-15T01:30:00+00:00",
+        "state": "INVESTIGATING",
+        "reason": "performance_degradation",
+        "incident_id": "c39e7117e143c7396839050fa7a124f169410d6eb95b882b1cd2b5ff66194586"
+      },
+      {
+        "sequence": 5,
+        "at": "2025-01-22T01:30:00+00:00",
+        "state": "RETRAINING",
+        "reason": "TRAIN_CANDIDATE",
+        "incident_id": "c39e7117e143c7396839050fa7a124f169410d6eb95b882b1cd2b5ff66194586"
+      },
+      {
+        "sequence": 6,
+        "at": "2025-01-22T01:30:00+00:00",
+        "state": "EVALUATING",
+        "reason": "EVALUATE_CANDIDATE",
+        "incident_id": "c39e7117e143c7396839050fa7a124f169410d6eb95b882b1cd2b5ff66194586"
+      },
+      {
+        "sequence": 7,
+        "at": "2025-01-29T01:30:00+00:00",
+        "state": "CANDIDATE_REJECTED",
+        "reason": "REJECT_CANDIDATE",
+        "incident_id": "c39e7117e143c7396839050fa7a124f169410d6eb95b882b1cd2b5ff66194586"
+      }
+    ],
+    "windows": [
+      {
+        "id": "0499e03adf26469dca4173e908265419004d865ab6f2b807cc8921501bee4b7a",
+        "n": 64,
+        "mature": 64,
+        "quality": {
+          "status": "healthy",
+          "issues": {}
+        },
+        "ranked": [],
+        "score_psi": 0.0,
+        "score_ks": 0.015625,
+        "policy_id": "c17ec3cbfce77fd120452bcb43db0b98be642db41e0365455d08a44c6c7eff7a"
+      },
+      {
+        "id": "3c3025ee3a64e0d9c119d711f568abf1c53967f3fb62333f975061ccc1ddd138",
+        "n": 64,
+        "mature": 64,
+        "quality": {
+          "status": "healthy",
+          "issues": {}
+        },
+        "ranked": [],
+        "score_psi": 0.01728784308535644,
+        "score_ks": 0.015625,
+        "policy_id": "c17ec3cbfce77fd120452bcb43db0b98be642db41e0365455d08a44c6c7eff7a"
+      }
+    ]
+  }
+]

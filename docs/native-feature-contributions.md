@@ -1,0 +1,5 @@
+# Native XGBoost contributions
+
+The optional library uses native Booster.predict on a named CPU DMatrix with pred_contribs enabled and approx_contribs disabled. No separate SHAP package is installed. The first eight eligible evaluation examples per CPU booster were prespecified. The code verifies input ordering, transformed width, restored probabilities, contribution sum including the final bias, and inverse-logit reconstruction. Maximum absolute additivity error was 9.54e-7 across 48 model/example pairs. The tolerance was 1e-5. The eight leading local terms, remaining sum, bias, raw margin and leading mean absolute terms are recorded. Eight examples cannot establish population importance.
+
+For the first seed 811 unweighted example, baseline −2.28773 and signed changes give −2.94349 raw log odds. Account mean ratio contributed −0.41325 and hour +0.29016. The inverse logit gives 0.050045 before downstream sigmoid calibration. Contributions are on the raw scale. Do not add them to calibrated probabilities or interpret them as causal effects. The separate what-if panel uses logistic regression.

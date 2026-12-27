@@ -16,6 +16,15 @@ class Event(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
     event_id: str = Field(pattern=r"^[a-zA-Z0-9_-]{1,64}$")
 
+    @field_validator(
+        "event_at", "arrival_at", "observed_at", "available_at", mode="before", check_fields=False
+    )
+    @classmethod
+    def timestamp(cls, value: object) -> object:
+        if not isinstance(value, datetime) and not (isinstance(value, str) and "-" in value[4:5]):
+            raise ValueError("calendar timestamp required")
+        return value
+
 
 class Transaction(Event):
     account_id: str = Field(pattern=r"^a[0-9]{1,10}$")
@@ -27,6 +36,13 @@ class Transaction(Event):
     event_at: datetime
     arrival_at: datetime
     schema_version: Literal[1] = 1
+
+    @field_validator("schema_version", mode="before")
+    @classmethod
+    def version_number(cls, value: object) -> object:
+        if type(value) is not int:
+            raise ValueError("integer version required")
+        return value
 
     @field_validator("event_at", "arrival_at")
     @classmethod

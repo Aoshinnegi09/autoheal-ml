@@ -1,11 +1,13 @@
 """Opt in with AUTOHEAL_MODE=test. Only a newly created database is migrated."""
 
+import csv
 import re
 import subprocess
 import sys
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from datetime import timedelta
+from pathlib import Path
 from typing import NamedTuple
 from uuid import uuid4
 
@@ -17,10 +19,12 @@ from sqlalchemy import Connection, Engine, insert, inspect, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.pool import QueuePool
 
+from autoheal.backend.store import PostgresDemo
 from autoheal.core.config import Settings, load_settings
 from autoheal.core.resources import evaluate
 from autoheal.db import database, healthy, sessions
-from autoheal.db.models import Base, OutcomeRow, TransactionRow
+from autoheal.db.ledger import Base
+from autoheal.db.models import OutcomeRow, TransactionRow
 from autoheal.synthetic import Parameters, batches
 
 CLUSTER = text("SELECT system_identifier FROM pg_control_system()")
@@ -44,6 +48,13 @@ def _verify_target(conn: Connection, cluster: str, name: str) -> None:
         str(conn.scalar(CLUSTER)) != cluster
         or conn.scalar(text("SELECT current_database()")) != name
         or conn.scalar(text("SELECT current_user")) != "autoheal"
+        or conn.scalar(text("SELECT session_user")) != "autoheal"
+        or conn.scalar(text("SHOW timezone")) != "UTC"
+        or conn.scalar(text("SHOW server_version_num")) != "170012"
+        or (
+            name == "autoheal"
+            and (_inventory(conn)[name].oid != 16384 or _inventory(conn)[name].owner != "autoheal")
+        )
     ):
         pytest.fail("Unexpected cluster, database or role")
 
@@ -115,7 +126,7 @@ def _migrations(isolated: Connection) -> None:
     cfg = Config("alembic.ini")
     cfg.attributes["connection"] = isolated
     revision = text("SELECT version_num FROM alembic_version")
-    tables = {"transactions", "outcomes", "alembic_version"}
+    tables = set(Base.metadata.tables) | {"alembic_version"}
     if isolated.scalar(
         text("SELECT count(*) FROM pg_class WHERE relnamespace='public'::regnamespace")
     ):
@@ -125,12 +136,20 @@ def _migrations(isolated: Connection) -> None:
     def upgrade() -> None:
         command.upgrade(cfg, "head")
         assert set(inspect(isolated).get_table_names(schema="public")) == tables
-        assert isolated.scalars(revision).all() == ["p2_initial"]
+        assert isolated.scalars(revision).all() == ["p6_backend"]
         isolated.commit()
         command.check(cfg)
         _schema(isolated)
         isolated.commit()
 
+    command.upgrade(cfg, "p2_initial")
+    assert isolated.scalars(revision).all() == ["p2_initial"]
+    assert set(inspect(isolated).get_table_names(schema="public")) == {
+        "transactions",
+        "outcomes",
+        "alembic_version",
+    }
+    isolated.commit()
     upgrade()
     upgrade()
     command.downgrade(cfg, "base")
@@ -254,7 +273,53 @@ def _records(engine: Engine, settings: Settings) -> None:
         assert corrected and corrected.fraud != label.fraud
 
 
-def test_postgres() -> None:
+def _durable(engine: Engine, settings: Settings, tmp_path: Path) -> None:
+    from autoheal.core.reproducibility import file_checksum, stable_id
+    from autoheal.db.ingest import Job, Repository, outcome_at
+    from autoheal.db.ledger import Run
+    from autoheal.ingestion import Manifest
+
+    factory = sessions(engine)
+    repo = Repository(factory, settings)
+    t, o = next(batches(Parameters(count=1, seed=370, pending=0)))[0]
+    assert o
+    for item in (t, o):
+        path = tmp_path / ("transactions.csv" if item is t else "outcomes.csv")
+        with path.open("x", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(item.model_dump()))
+            writer.writeheader()
+            writer.writerows([item.model_dump(mode="json")] * 2)
+        job = Job(
+            dataset=stable_id("disposable"),
+            manifest=Manifest(
+                kind="transactions" if item is t else "outcomes",
+                format="csv",
+                checksum=file_checksum(path),
+                rows=2,
+                batch_size=1,
+            ),
+        )
+        key = repo.process(job, path)
+        assert repo.process(job, path, resume_id=key) == key
+        with factory.begin() as s:
+            run = s.get_one(Run, key)
+            assert (run.accepted, run.duplicates, run.position) == (1, 1, 2)
+    # Two simultaneous connections in the verified disposable database only.
+    if settings.db_pool_size >= 2:
+        from sqlalchemy.exc import OperationalError
+
+        with factory.begin() as first:
+            first.get_one(Run, key, with_for_update=True)
+            with pytest.raises(OperationalError) as busy, factory.begin() as second:
+                second.get_one(Run, key, with_for_update={"nowait": True})
+            assert getattr(busy.value.orig, "sqlstate", None) == "55P03"
+        with factory.begin() as second:
+            assert second.get_one(Run, key, with_for_update={"nowait": True}).status == "complete"
+    with factory.begin() as s:
+        assert outcome_at(s, t.event_id, o.available_at, mode="replay") == o.fraud
+
+
+def test_postgres(tmp_path: Path) -> None:
     settings = load_settings()
     if not evaluate(settings, "dataset").permitted:
         pytest.skip("Resource guard blocked PostgreSQL")
@@ -286,7 +351,7 @@ def test_postgres() -> None:
         text=True,
         timeout=15,
     ).strip()
-    if not cluster.isdecimal():
+    if cluster != "7722070494469959718":
         pytest.fail("Could not verify Compose cluster")
     admin = settings.model_copy(update={"mode": "manual-approval"})
     with database(admin) as bootstrap, bootstrap.connect() as conn:
@@ -301,3 +366,109 @@ def test_postgres() -> None:
                         pytest.fail("Refusing to migrate an unexpected target")
                     _migrations(isolated)
                 _records(engine, settings)
+                _durable(engine, settings, tmp_path)
+                _journal(engine, name, created.oid, settings.db_pool_size)
+
+
+def _journal(
+    engine: Engine,
+    name: str,
+    oid: int,
+    pool: int,
+    adapter: Callable[[], PostgresDemo] | None = None,
+) -> None:
+    """Use only the already-verified disposable database."""
+    from concurrent.futures import ThreadPoolExecutor
+    from datetime import UTC, datetime
+    from threading import Barrier
+
+    from autoheal.backend.demo import demo
+    from autoheal.backend.durable import reopen
+    from autoheal.backend.service import Fault, items
+    from autoheal.backend.store import Decision, Feedback
+    from autoheal.contracts import Outcome, Transaction
+
+    def store() -> PostgresDemo:
+        return adapter() if adapter else PostgresDemo(sessions(engine), name, oid)
+
+    s, _ = reopen(store(), initialize=demo())
+    t = datetime(2024, 1, 1, tzinfo=UTC)
+    tx = Transaction(
+        event_id="db1",
+        account_id="a1",
+        merchant_id="m1",
+        category="food",
+        amount_minor=10000,
+        channel="web",
+        arrival_at=t,
+        event_at=t,
+    )
+    if pool >= 2:
+        barrier = Barrier(2, timeout=8)
+
+        def submit(amount: int) -> str:
+            worker, _ = reopen(store())
+            barrier.wait()
+            try:
+                worker.predict(
+                    [tx.model_copy(update={"amount_minor": amount})], "test", "concurrent"
+                )
+                return "accepted"
+            except Fault as e:
+                return e.code
+
+        with ThreadPoolExecutor(max_workers=2) as workers:
+            assert sorted(workers.map(submit, (10000, 10001))) == ["accepted", "event_conflict"]
+    else:
+        s.predict([tx], "test", "first")
+    with s.store.transaction() as rows:
+        decisions = items(rows, Decision)
+        assert len(decisions) == 1
+        d = decisions[0]
+    feedback = Feedback(
+        prediction_id=d.result.prediction_id,
+        outcome=Outcome(event_id=tx.event_id, observed_at=t, available_at=t, fraud=False),
+    )
+    s.feedback(feedback, "review", "first")
+    if pool >= 2:
+        barrier = Barrier(2, timeout=8)
+
+        def correct(fraud: bool) -> str:
+            worker, _ = reopen(store())
+            barrier.wait()
+            revision = feedback.model_copy(
+                update={
+                    "outcome": feedback.outcome.model_copy(update={"revision": 2, "fraud": fraud})
+                }
+            )
+            try:
+                worker.feedback(revision, "review", "correction")
+                return "accepted"
+            except Fault as exc:
+                return exc.code
+
+        with ThreadPoolExecutor(max_workers=2) as workers:
+            assert sorted(workers.map(correct, (True, False))) == ["accepted", "revision_conflict"]
+        barrier = Barrier(2, timeout=8)
+        with ThreadPoolExecutor(max_workers=2) as workers:
+            assert list(workers.map(submit, (d.tx.amount_minor, d.tx.amount_minor))) == [
+                "accepted",
+                "accepted",
+            ]
+    with pytest.raises(Fault, match="conflict"):
+        s.predict(
+            [tx.model_copy(update={"event_id": "db2"}), tx.model_copy(update={"amount_minor": 1})],
+            "test",
+            "atomic",
+        )
+    from autoheal.backend.durable import fingerprint
+
+    expected = fingerprint(s)
+    engine.dispose()
+    restored, _ = reopen(store())
+    assert restored.predict([d.tx], "test", "retry") == [d.result]
+    assert restored.feedback(feedback, "review", "retry") == 1
+    with restored.store.transaction() as rows:
+        assert len(items(rows, Decision)) == 1
+        assert len(items(rows, Feedback)) == (2 if pool >= 2 else 1)
+    assert fingerprint(restored) == expected

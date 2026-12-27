@@ -1,0 +1,16 @@
+# Operator security boundaries
+
+The historical administrative role is restricted to an isolated project exercise. Use a least-privilege role and separate migration authority before deployment. No password belongs in command arguments, environment variables, worktree files or logs. Windows DPAPI remains the authority for the existing encrypted XML. No private credential was opened during offline testing.
+
+The first draft of a Windows .ps1 launcher was refused by RemoteSigned from the WSL share before the dummy round trip. It was retired. Keep that policy intact. The replacement Linux-initiated broker uses the built-in PowerShell commands described below. No credential is needed for the synthetic check.
+
+The receiver requires an exact pinned checkout, isolated interpreter and matching executable SHA-256, resource admission and a private pipe. It rejects control characters, excess bytes, short values and unsafe overrides. Driver exceptions are sanitized. The design minimizes the lifetime of sensitive values but managed strings cannot be guaranteed to disappear immediately.
+
+The inspect operation uses a repeatable-read, read-only transaction. It checks current and session user, database, owner, OID 16384, version 170012, cluster identity pinned by the local operator, UTC, timeout settings, SELECT 1, expected table inventory, historical p2_initial and zero development rows. Unexpected evidence stops the historical probe. This is intentionally separate from the p6_backend demo. Explicit review is required for any changed state.
+
+The serve operation requires a separately provisioned grant digest, a verified existing p6_backend journal and an unexpired read scope. It binds only 127.0.0.1:8000 and never migrates or initializes. No secret is taken from a browser payload. The temporary operator script remains pending trusted execution and live review. No DPAPI verification, remote credential exchange, role changes or real authentication is implied.
+
+## Linux-initiated operator
+The active launcher is now autoheal.db.broker. The rejected .ps1 is not invoked. No script loading or execution-policy override is needed. From the pinned Ubuntu checkout, `.venv/bin/python -I -B -m autoheal.db.broker check` checks the Windows executable path, Authenticode signature, distribution, interpreter and both resource budgets, then transfers a synthetic string with Unicode, quotes, whitespace and shell punctuation to a separate isolated Python receiver. This exact dummy transport passed. It does not open the XML.
+
+Real operations require a separate operator authorization matching the mode. The approved XML location is read from private input as data and passed to the signed PowerShell executable over stdin. A fixed command uses the built-in Import-Clixml only on that exact local regular file. The producer checks bounds before writing to an anonymous pipe. The parent does not read secret bytes. The child consumes the pipe only after producer success. The producer zeroes its byte buffer and BSTR in finally. The consumer uses an in-process SecretStr and bounded engine context. The Windows username, XML location and secret are excluded from evidence. A successful read-only check grants no permission to serve, migrate or create a database.

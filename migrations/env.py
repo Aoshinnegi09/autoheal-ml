@@ -5,7 +5,7 @@ from sqlalchemy import Connection
 
 from autoheal.core.config import load_settings
 from autoheal.db import database
-from autoheal.db.models import Base
+from autoheal.db.ledger import Base
 
 
 def migrate(connection: Connection | None) -> None:
