@@ -3,6 +3,7 @@
 import os
 import platform
 import shutil
+from collections.abc import Iterator
 from datetime import timedelta
 from hashlib import sha256
 
@@ -27,7 +28,7 @@ API = "/api/v1/"
 
 
 @pytest.fixture(scope="module")
-def host() -> tuple[int, int]:
+def host() -> Iterator[tuple[int, int]]:
     if (
         "microsoft" in platform.release().lower()
         and not {"WINDOWS_RAM_MIB", "WINDOWS_DISK_MIB"} <= os.environ.keys()
@@ -36,7 +37,12 @@ def host() -> tuple[int, int]:
     ram = int(os.getenv("WINDOWS_RAM_MIB", str(psutil.virtual_memory().available // 2**20)))
     disk = int(os.getenv("WINDOWS_DISK_MIB", str(shutil.disk_usage(".").free // 2**20)))
     admit(ram, disk)
-    return ram, disk
+    # Research guards consume the admitted host readings via the environment.
+    # WSL requires supplied Windows measurements. Native runners are their own host.
+    with pytest.MonkeyPatch.context() as readings:
+        readings.setenv("WINDOWS_RAM_MIB", str(ram))
+        readings.setenv("WINDOWS_DISK_MIB", str(disk))
+        yield ram, disk
 
 
 def test_psi_support_and_bins() -> None:

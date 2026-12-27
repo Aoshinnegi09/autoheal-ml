@@ -1,0 +1,4 @@
+# Preserve frozen evidence bytes across Git checkout configurations.
+docs/cpu-v1/** text eol=lf
+docs/holdout-v1/** text eol=lf
+docs/research-v1/** text eol=lf

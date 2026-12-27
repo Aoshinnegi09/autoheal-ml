@@ -1,5 +1,6 @@
 """Offline SQL contract. SQLite supplies transactions, never PostgreSQL identity or locks."""
 
+import os
 from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
@@ -162,8 +163,19 @@ def test_operator_boundary(
     from autoheal.backend import durable
 
     monkeypatch.setattr(durable, "database", lambda settings: nullcontext(offline))
+    # Isolate the offline fixture from runner PostgreSQL installation variables.
+    for name in tuple(os.environ):
+        if name.startswith("PG"):
+            monkeypatch.delenv(name)
     cfg = Settings(db_password=None)
     args = dict(windows_ram_mib=host[0], windows_disk_mib=host[1])
+    with monkeypatch.context() as overrides:
+        overrides.setenv("PGHOST", "localhost")
+        with (
+            pytest.raises(PermissionError, match="unsafe target"),
+            postgres_demo(cfg, grants(), windows_ram_mib=host[0], windows_disk_mib=host[1]),
+        ):
+            pass
     with (
         pytest.raises(PermissionError),
         postgres_demo(

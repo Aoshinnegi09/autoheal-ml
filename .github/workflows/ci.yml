@@ -55,8 +55,25 @@ jobs:
           for d in docs/{research,holdout,cpu}-v1; do (cd "$d" && sha256sum -c SHA256SUMS); done
           python -c "import xgboost"
       - run: python -m pytest tests/unit --cov=autoheal --cov-fail-under=90 --junitxml=unit.xml
-      - if: runner.os == 'Linux'
-        run: python -c "import xml.etree.ElementTree as E; r=E.parse('unit.xml'); assert r.findall('.//testcase') and not r.findall('.//skipped')"
+      - name: Enforce platform-specific unit skip policy
+        shell: python {0}
+        run: |
+          import sys
+          import xml.etree.ElementTree as ET
+
+          report = ET.parse("unit.xml")
+          cases = report.findall(".//testcase")
+          allowed = {
+              ("test_cpu_study", "test_artifact_and_chronology", "optional CPU wheel"),
+              ("test_cpu_study", "test_pilot", "optional CPU wheel"),
+              ("test_restarts", "test_bundle", "optional CPU package"),
+          } if sys.platform == "win32" else set()
+          skips = [
+              (case.attrib["classname"].split(".")[-1], case.attrib["name"], skip.get("message"))
+              for case in cases for skip in case.findall("skipped")
+          ]
+          if not cases or len(skips) != len(report.findall(".//skipped")) or not set(skips) <= allowed:
+              raise SystemExit(f"Empty suite or unexpected skips: {skips}")
   frontend:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
